@@ -30,7 +30,7 @@ Rectangle {
         interval: 10000
         running: true
         repeat: true
-        onTriggered: cpuTemp.running = true
+        onTriggered: cpuTempProcess.running = true
     }
 
     Behavior on color {

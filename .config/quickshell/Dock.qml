@@ -21,8 +21,14 @@ Scope {
             screen: modelData
 
             readonly property var apps: Config.data.apps
-            readonly property int length: (Config.data.iconSize + root.iconGap) * apps.length
-            readonly property int breadth: Config.data.iconSize * ((Config.data.scaleFactor ?? 0.3) + 0.775)
+
+            // ── responsive sizing ─────────────────────────────────
+            // Sizing logic lives in Config so it's usable everywhere.
+            readonly property real uiScale: Config.data.uiScale
+            readonly property int rem: Config.data.rem
+
+            readonly property int length: (rem + root.iconGap) * apps.length
+            readonly property int breadth: rem * ((Config.data.scaleFactor ?? 0.3) + 0.775)
             readonly property int debounce: 200
 
             // ── fullscreen auto-hide ──────────────────────────────
@@ -124,8 +130,8 @@ Scope {
                 HoverHandler {
                     id: zoneHover
                     onHoveredChanged: {
-                        console.log("hello")
-                        console.log(window.fullscreen)
+                        // console.log("hello")
+                        // console.log(window.fullscreen)
                         if (zoneHover.hovered) {
                             reveal.restart();
                         } 
@@ -158,7 +164,7 @@ Scope {
                 for (let i = 0; i < repeater.count; i++) {
                     const item = repeater.itemAt(i);
                     if (item)
-                        item.delay(expanded ? Config.data.iconSize / 4 + root.iconGap : 0, from);
+                        item.delay(expanded ? rem / 4 + root.iconGap : 0, from);
                 }
             }
             function expand(startIndex) { setExpanded(true, startIndex); }
@@ -173,7 +179,7 @@ Scope {
                 property int horizontalPadding: 10
                 width: row.width + horizontalPadding * 2
 
-                property int expandedHeight: Config.data.iconSize + root.iconGap + 8
+                property int expandedHeight: rem + root.iconGap + 8
                 property int additionalHeight: 0
                 height: additionalHeight
                 radius: 16

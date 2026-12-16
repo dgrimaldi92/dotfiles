@@ -30,8 +30,8 @@ Rectangle {
             easing.type: Easing.OutCubic
         }
     }
-    property int length: Config.data.iconSize * pseudoScale + spacing + additionalHeight
-    property int breadth: Config.data.iconSize + spacing
+    property int length: window.rem * pseudoScale + spacing + additionalHeight
+    property int breadth: window.rem + spacing
 
     width: breadth
     height: length
@@ -82,11 +82,11 @@ Rectangle {
             anchors.top: parent.top
             anchors.horizontalCenter: parent.horizontalCenter
             topPadding: item.spacing
-            width: Config.data.iconSize
+            width: window.rem
             height: item.length
 
             Rectangle {
-                width: Config.data.iconSize
+                width: window.rem
                 height: width
 
                 color: "transparent"
@@ -97,13 +97,13 @@ Rectangle {
                     height: width
                     text: modelData.icon
                     font.family: "JetBrainsMono Nerd Font"
-                    font.pixelSize: 52
+                    font.pixelSize: Math.round(52 * window.uiScale)
                     horizontalAlignment: Text.AlignHCenter
                     color: "#eecdb4f8"
 
                     transform: Scale {
-                        origin.x: Config.data.iconSize / 2
-                        origin.y: Config.data.iconSize / 2
+                        origin.x: window.rem / 2
+                        origin.y: window.rem / 2
                         xScale: itemMouseArea.containsPress ? 0.9 : 1
                         yScale: itemMouseArea.containsPress ? 0.9 : 1
                     }

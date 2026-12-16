@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import Quickshell
 
 QtObject {
     id: root
@@ -21,7 +22,16 @@ QtObject {
 
 
         // ── Layout ─────────────────────────────────────────────────────
-        property int iconSize: 48           // base icon px (also drives breadth)
+        property int iconSize: 52           // "1rem" base px (also drives breadth)
+        property int referenceWidth: 1920   // screen width where 1rem == iconSize
+        property real zoom: 1.25             // manual multiplier (1.5 = 50% bigger everywhere)
+
+        // CSS-like sizing, usable from anywhere as plain variables.
+        // Pinned to the first screen; reactive to resolution changes.
+        readonly property var primaryScreen: Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
+        readonly property real uiScale: (primaryScreen?.width ?? referenceWidth) / referenceWidth * zoom
+        readonly property int rem: Math.round(iconSize * uiScale)
+
         property string orientation: "horizontal"  // "horizontal" | "vertical"
         property var apps: [
             
@@ -115,6 +125,12 @@ QtObject {
                 icon: "",
                 exec: [ "omarchy-launch-webapp","https://claude.ai"],
                 class: "brave-claude.ai__-Default"
+            },
+            {
+                name: "Gemini",
+                icon: "󰫢",
+                exec: [ "omarchy-launch-webapp","https://gemini.google.com"],
+                class: "brave-gemini.google.com__-Default"
             },
             {
                 name: "",

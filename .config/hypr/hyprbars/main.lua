@@ -2,10 +2,10 @@ hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 hl.config({
 	plugin = {
 		hyprbars = {
-			bar_height = 28,
+			bar_height = 19,
 			bar_color = "rgba(6f639640)", -- ~25% alpha, blur does the rest
 			["col.text"] = "rgba(ffffffee)",
-			bar_text_size = 11,
+			bar_text_size = 12,
 			-- bar_text_font = "Inter Medium", -- or your UI font
 			bar_text_align = "left", -- macOS-style; drop for centered
 			bar_blur = true,
@@ -43,7 +43,7 @@ end
 hl.plugin.hyprbars.add_button({
 	bg_color = "rgb(f7768e)",
 	fg_color = "rgb(1a1b26)",
-	size = 14,
+	size = 12,
 	icon = "",
 	action = "hyprctl dispatch 'hl.dsp.window.close()'",
 })
@@ -51,7 +51,7 @@ hl.plugin.hyprbars.add_button({
 hl.plugin.hyprbars.add_button({
 	bg_color = "rgb(9ece6a)",
 	fg_color = "rgb(1a1b26)",
-	size = 14,
+	size = 12,
 	icon = "󰧑",
 	action = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"fullscreen\" })'",
 })
@@ -59,7 +59,7 @@ hl.plugin.hyprbars.add_button({
 hl.plugin.hyprbars.add_button({
 	bg_color = "rgb(e0af68)",
 	fg_color = "rgb(1a1b26)",
-	size = 14,
+	size = 12,
 	icon = "󰏩",
 	action = "hyprctl dispatch 'minimize_toggle()'",
 })

@@ -26,7 +26,7 @@ Rectangle {
 
     Timer {
         interval: 10000
-        running: tru
+        running: true
         repeat: true
         onTriggered: gpuTempProcess.running = true
     }

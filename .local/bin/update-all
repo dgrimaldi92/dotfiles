@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# git-status-scan — CHECK ONLY, never updates anything.
+#
+# Finds git repos under ~ /etc /opt /usr/local (maxdepth 6) and prints,
+# for each: directory, origin remote, branch, and ahead/behind counts
+# against the upstream branch (local knowledge, no fetch, no network).
+#
+# Repos build differently (make, cmake, uv, pip, manual...), so updating
+# them is left to you — this tool only reports.
+
+set -uo pipefail
+
+MAXDEPTH=6
+
+# Paths (glob patterns) to skip entirely — managed by their own tools.
+EXCLUDE=(
+  "$HOME/.cache/yay/*"           # yay handles its own build checkouts
+  "$HOME/.local/share/nvim/*"    # lazy.nvim manages its own plugin checkouts
+)
+
+reported=()
+
+# LC_ALL=C sort guarantees parent repos come before their nested ones,
+# so the dedup below can skip submodules/vendored repos.
+find ~ /etc /opt /usr/local -maxdepth "$MAXDEPTH" -name .git -type d 2>/dev/null | LC_ALL=C sort | \
+while read -r gitdir; do
+  repo=$(dirname -- "$gitdir")
+
+  # Skip excluded paths
+  for pattern in "${EXCLUDE[@]}"; do
+    [[ $repo == $pattern ]] && continue 2
+  done
+
+  # Skip repos nested inside one already reported (submodules, vendored deps)
+  nested=0
+  for r in "${reported[@]}"; do
+    [[ $repo == "$r"/* ]] && { nested=1; break; }
+  done
+  (( nested )) && continue
+  reported+=("$repo")
+
+  remote=$(git -C "$repo" remote get-url origin 2>/dev/null || echo "no-remote")
+  branch=$(git -C "$repo" symbolic-ref --short HEAD 2>/dev/null || echo "detached")
+
+  status=""
+  upstream=$(git -C "$repo" rev-parse --abbrev-ref '@{u}' 2>/dev/null)
+  if [[ -n $upstream ]]; then
+    behind=$(git -C "$repo" rev-list --count "HEAD..$upstream" 2>/dev/null || echo "?")
+    ahead=$(git -C "$repo" rev-list --count "$upstream..HEAD" 2>/dev/null || echo "?")
+    dirty=$(git -C "$repo" status --porcelain 2>/dev/null | head -1)
+    status="[$branch vs $upstream: -$behind / +$ahead$([[ -n $dirty ]] && echo ', dirty')]"
+  else
+    status="[$branch, no upstream]"
+  fi
+
+  printf '%s\n    %s  %s\n' "$repo" "$remote" "$status"
+done
+
+exit 0

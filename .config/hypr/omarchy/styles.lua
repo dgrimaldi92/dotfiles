@@ -46,8 +46,8 @@ hl.config({
 	decoration = {
 
 		rounding = 8, -- glass panels are rounder
-		active_opacity = 0.92, -- translucency is what sells "liquid"
-		inactive_opacity = 0.85,
+		active_opacity = 0.99, -- translucency is what sells "liquid"
+		inactive_opacity = 0.90,
 		dim_inactive = true,
 		dim_strength = 0.1,
 
@@ -57,7 +57,7 @@ hl.config({
 			passes = 3,
 			brightness = 1.15,
 			contrast = 0.9, -- slightly lower = milkier glass
-			vibrancy = 0.45, -- this is the iridescence knob, 0.2 is subtle
+			vibrancy = 0.1696, -- this is the iridescence knob, 0.2 is subtle
 			vibrancy_darkness = 0.3,
 			noise = 0.02, -- frosted grain, key to the Apple look
 			new_optimizations = true,
@@ -65,6 +65,15 @@ hl.config({
 			xray = false,
 			popups = true, -- blur menus/tooltips too
 			special = true, -- blur special workspace
+			aurora = { intensity = 1 },
+			glass = {
+				size = 512,
+			},
+			-- https://wiki.hypr.land/configuring/core/config-options/#blur-variants
+			-- Blur pattern variant. May significantly increase GPU and CPU usage;
+			-- doesn't work with application without gpu accelarion like foot, wait until they optimize it
+			-- variant = "acrylic", -- similar to liquid glass
+			-- acrylic = { refraction = 48, bulb = 20, clarity = 0.5, tint = 0x0aDDEEFF, aberration = 0.2 },
 		},
 
 		shadow = {

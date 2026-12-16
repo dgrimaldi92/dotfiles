@@ -1,0 +1,37 @@
+{
+  "name": "dgrimaldi-minimal-subagent",
+  "version": "0.1.0",
+  "description": "Minimal pi subagents: local llama.cpp models, one tmux pane per subagent, human review before any result returns to the parent",
+  "keywords": [
+    "pi-extension",
+    "pi-package",
+    "subagents"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "npm run typecheck && npm run lint && npm run fmt:check",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@nkzw/oxlint-config": "^4.2.1",
+    "@types/node": "^22.15.0",
+    "oxfmt": "^0.68.0",
+    "oxlint": "^1.82.0",
+    "tsrs": "^7.1.0-rc.5",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  }
+}

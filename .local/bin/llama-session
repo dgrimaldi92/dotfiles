@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # run-llama-server.sh
-# Launch llama-server with CUDA unified memory enabled and graph capture disabled.
+# Launch llama-server in router mode.
 #
 # Usage:
 #   ./run-llama-server.sh [extra llama-server args...]
@@ -13,13 +13,16 @@
 set -euo pipefail
 
 # --- Configuration -----------------------------------------------------------
-# Exported so llama-server picks them up at runtime.
-export GGML_CUDA_ENABLE_UNIFIED_MEMORY=1
-export GGML_CUDA_DISABLE_GRAPHS=1
+# Disabled for qwen4
+# export GGML_CUDA_ENABLE_UNIFIED_MEMORY=1
+# export GGML_CUDA_DISABLE_GRAPHS=1
+
+# On CPU (6C/12T): 6 wins tg128; drop to 5 if you want 1 core free for OS
+THREADS=5
+THREADS_BATCH=12
 
 MODELS_DIR="$HOME/.models"
 PRESET_FILE="$HOME/.pi/router-presets.ini"
-THREADS="$(nproc)"
 
 # --- Preflight checks --------------------------------------------------------
 if ! command -v llama-server >/dev/null 2>&1; then
@@ -39,15 +42,16 @@ fi
 
 # --- Launch ------------------------------------------------------------------
 echo "Starting llama-server:"
-echo "  models-dir : ${MODELS_DIR}"
-echo "  preset     : ${PRESET_FILE}"
-echo "  threads    : ${THREADS}"
-echo "  CUDA unified memory : on"
-echo "  CUDA graphs disabled: on"
+echo "  models-dir    : ${MODELS_DIR}"
+echo "  preset        : ${PRESET_FILE}"
+echo "  threads       : ${THREADS} (batch: ${THREADS_BATCH})"
+echo "  CUDA unified memory : off"
+echo "  CUDA graphs disabled: off"
 echo
 
 exec llama-server \
     --models-dir "${MODELS_DIR}" \
     --models-preset "${PRESET_FILE}" \
     --threads "${THREADS}" \
+    --threads-batch "${THREADS_BATCH}" \
     "$@"

@@ -47,14 +47,31 @@ PanelWindow {
         anchors.leftMargin: 10
         anchors.rightMargin: 10
         anchors.topMargin: topMargin
+        RowLayout {
+                id: titleRow
+                spacing: 8
+                // CSS max-width equivalent — FlexboxLayout (yoga) overrides plain width bindings,
+                // so use the Layout attached property instead.
+                // Adapts to screen: at most 35% of the panel width, never more than 400px
+                Layout.maximumWidth: Math.min(400, parent.width * 0.35)
 
-        Text {
-            text: HyprClients.currentFullScreenAppTitle()
-            font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 11
-            horizontalAlignment: Text.AlignHCenter
-            color: "white"
-            visible: control.hovered
+                QsWidgets.Workspace {}
+                Text {
+                    text: " " + HyprClients.currentFullScreenAppTitle()
+                    font.family: "JetBrainsMono Nerd Font"
+                    font.pixelSize: 11
+                    color: "white"
+                    visible: control.hovered
+                    // CSS-like: white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0  // allow shrinking so elide can kick in
+                }
+        }
+        
+        QsWidgets.ClockWidget {
+                id: clockComponent
+                visible: control.hovered
         }
         Row {
             id: row
