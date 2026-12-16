@@ -2,11 +2,113 @@
   "llama.cpp": {
     "models": [
       {
-        "id": "gemma26b-qat",
-        "name": "gemma26b-qat",
+        "id": "qwen4-35b-qat",
+        "name": "qwen4-35b-qat",
         "api": "openai-completions",
         "provider": "llama.cpp",
-        "baseUrl": "http://127.0.0.1:8080/v1",
+        "baseUrl": "http://127.0.0.1:9931/v1",
+        "reasoning": true,
+        "thinkingLevelMap": {
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": null
+        },
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 65536,
+        "maxTokens": 65536,
+        "rank": 0,
+        "label": "preset",
+        "compat": {
+          "supportsStore": false,
+          "supportsUsageInStreaming": true,
+          "supportsStrictMode": false,
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false,
+          "thinkingFormat": "chat-template",
+          "chatTemplateKwargs": {
+            "enable_thinking": {
+              "$var": "thinking.enabled"
+            },
+            "reasoning_effort": {
+              "$var": "thinking.effort"
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen3.6-35B-A3B-UD-Q6_K",
+        "name": "Qwen3.6-35B-A3B-UD-Q6_K",
+        "api": "openai-completions",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931/v1",
+        "reasoning": false,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "maxTokens": 262144,
+        "rank": 0,
+        "label": "models-dir",
+        "compat": {
+          "supportsStore": false,
+          "supportsUsageInStreaming": true,
+          "supportsStrictMode": false,
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false
+        }
+      },
+      {
+        "id": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P",
+        "name": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P",
+        "api": "openai-completions",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931/v1",
+        "reasoning": false,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "maxTokens": 262144,
+        "rank": 0,
+        "label": "models-dir",
+        "compat": {
+          "supportsStore": false,
+          "supportsUsageInStreaming": true,
+          "supportsStrictMode": false,
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false
+        }
+      },
+      {
+        "id": "qwen36-35b-qat",
+        "name": "qwen36-35b-qat",
+        "api": "openai-completions",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931/v1",
         "reasoning": false,
         "input": [
           "text"
@@ -19,21 +121,50 @@
         },
         "contextWindow": 65536,
         "maxTokens": 65536,
+        "rank": 0,
+        "label": "preset",
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsReasoningEffort": false,
           "supportsUsageInStreaming": true,
           "supportsStrictMode": false,
-          "maxTokensField": "max_tokens"
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false
         }
       },
       {
-        "id": "glm47-flash",
-        "name": "glm47-flash",
+        "id": "Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002",
+        "name": "Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002",
         "api": "openai-completions",
         "provider": "llama.cpp",
-        "baseUrl": "http://127.0.0.1:8080/v1",
+        "baseUrl": "http://127.0.0.1:9931/v1",
+        "reasoning": false,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 1048576,
+        "rank": 0,
+        "label": "models-dir",
+        "compat": {
+          "supportsStore": false,
+          "supportsUsageInStreaming": true,
+          "supportsStrictMode": false,
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false
+        }
+      },
+      {
+        "id": "Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002",
+        "name": "Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002",
+        "api": "openai-completions",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931/v1",
         "reasoning": false,
         "input": [
           "text"
@@ -46,21 +177,22 @@
         },
         "contextWindow": 128000,
         "maxTokens": 128000,
+        "rank": 0,
+        "label": "models-dir",
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsReasoningEffort": false,
           "supportsUsageInStreaming": true,
           "supportsStrictMode": false,
-          "maxTokensField": "max_tokens"
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false
         }
       },
       {
-        "id": "nemotron3-nano",
-        "name": "nemotron3-nano",
+        "id": "handy-computer/cohere-transcribe-03-2026-gguf:Q5_K_M",
+        "name": "handy-computer/cohere-transcribe-03-2026-gguf:Q5_K_M",
         "api": "openai-completions",
         "provider": "llama.cpp",
-        "baseUrl": "http://127.0.0.1:8080/v1",
+        "baseUrl": "http://127.0.0.1:9931/v1",
         "reasoning": false,
         "input": [
           "text"
@@ -73,22 +205,123 @@
         },
         "contextWindow": 128000,
         "maxTokens": 128000,
+        "rank": 1,
+        "label": "hf cache",
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsReasoningEffort": false,
           "supportsUsageInStreaming": true,
           "supportsStrictMode": false,
-          "maxTokensField": "max_tokens"
+          "maxTokensField": "max_tokens",
+          "supportsReasoningEffort": false
         }
       },
       {
-        "id": "qwen38-27b",
-        "name": "qwen38-27b",
-        "api": "openai-completions",
+        "type": "classifier",
+        "id": "qwen4-35b-qat",
+        "name": "qwen4-35b-qat",
+        "api": "llama-cpp-classify",
         "provider": "llama.cpp",
-        "baseUrl": "http://127.0.0.1:8080/v1",
-        "reasoning": false,
+        "baseUrl": "http://127.0.0.1:9931",
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 65536,
+        "rank": 0,
+        "label": "preset"
+      },
+      {
+        "type": "classifier",
+        "id": "Qwen3.6-35B-A3B-UD-Q6_K",
+        "name": "Qwen3.6-35B-A3B-UD-Q6_K",
+        "api": "llama-cpp-classify",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931",
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "rank": 0,
+        "label": "models-dir"
+      },
+      {
+        "type": "classifier",
+        "id": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P",
+        "name": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P",
+        "api": "llama-cpp-classify",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931",
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "rank": 0,
+        "label": "models-dir"
+      },
+      {
+        "type": "classifier",
+        "id": "qwen36-35b-qat",
+        "name": "qwen36-35b-qat",
+        "api": "llama-cpp-classify",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931",
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 65536,
+        "rank": 0,
+        "label": "preset"
+      },
+      {
+        "type": "classifier",
+        "id": "Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002",
+        "name": "Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002",
+        "api": "llama-cpp-classify",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931",
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "rank": 0,
+        "label": "models-dir"
+      },
+      {
+        "type": "classifier",
+        "id": "Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002",
+        "name": "Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002",
+        "api": "llama-cpp-classify",
+        "provider": "llama.cpp",
+        "baseUrl": "http://127.0.0.1:9931",
         "input": [
           "text"
         ],
@@ -99,23 +332,16 @@
           "cacheWrite": 0
         },
         "contextWindow": 128000,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsReasoningEffort": false,
-          "supportsUsageInStreaming": true,
-          "supportsStrictMode": false,
-          "maxTokensField": "max_tokens"
-        }
+        "rank": 0,
+        "label": "models-dir"
       },
       {
-        "id": "qwen38-27b-iq2s",
-        "name": "qwen38-27b-iq2s",
-        "api": "openai-completions",
+        "type": "classifier",
+        "id": "handy-computer/cohere-transcribe-03-2026-gguf:Q5_K_M",
+        "name": "handy-computer/cohere-transcribe-03-2026-gguf:Q5_K_M",
+        "api": "llama-cpp-classify",
         "provider": "llama.cpp",
-        "baseUrl": "http://127.0.0.1:8080/v1",
-        "reasoning": false,
+        "baseUrl": "http://127.0.0.1:9931",
         "input": [
           "text"
         ],
@@ -126,17 +352,10 @@
           "cacheWrite": 0
         },
         "contextWindow": 128000,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsReasoningEffort": false,
-          "supportsUsageInStreaming": true,
-          "supportsStrictMode": false,
-          "maxTokensField": "max_tokens"
-        }
+        "rank": 1,
+        "label": "hf cache"
       }
     ],
-    "checkedAt": 1788531384767
+    "checkedAt": 1797461087642
   }
 }
