@@ -8,3 +8,7 @@
 .pi/agent/skills/hyprland/.git
 .pi/agent/skills/hyprland/.gitignore
 .pi/agent/sessions/
+
+# pi agent - machine-specific, keep out of git
+.pi/agent/auth.json
+.pi/agent/trust.json
