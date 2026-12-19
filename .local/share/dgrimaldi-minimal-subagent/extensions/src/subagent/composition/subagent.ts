@@ -3,9 +3,10 @@
  * "no automatic return" rule lives — the parent only ever sees a result
  * that passed through the review gate.
  */
+import type { SubagentBackendPort } from "../api/tmux-backend.js";
 import type { SubagentConfig } from "../domain/config.js";
 import { SUBAGENT_ERROR_TAG } from "../domain/errors.js";
-import type { PortResult, ReviewGatePort, SubagentBackendPort } from "../domain/port.js";
+import type { PortResult, ReviewGatePort } from "../domain/port.js";
 import type { SubagentRequest, SubagentResult } from "../domain/types.js";
 
 export interface RunSubagentDeps {
@@ -42,12 +43,12 @@ export async function runSubagent(
   const spawned = await deps.backend.spawn(request);
   if (!spawned.ok) {
     switch (spawned.error.tag) {
-      case "tmux_unavailable":
+      case SUBAGENT_ERROR_TAG["tmux_unavailable"]:
         return {
           ok: false,
           error: { tag: spawned.error.tag, message: spawned.error.message },
         };
-      case "timeout":
+      case SUBAGENT_ERROR_TAG["timeout"]:
         return {
           ok: false,
           error: {
@@ -56,9 +57,9 @@ export async function runSubagent(
             runId: spawned.error.runId,
           },
         };
-      case "agent_unknown":
+      case SUBAGENT_ERROR_TAG["agent_unknown"]:
         return { ok: false, error: { tag: spawned.error.tag, agentName: spawned.error.agentName } };
-      case "spawn_failed":
+      case SUBAGENT_ERROR_TAG["spawn_failed"]:
         return {
           ok: false,
           error: {
@@ -67,9 +68,9 @@ export async function runSubagent(
             message: spawned.error.message,
           },
         };
-      case "empty_result":
+      case SUBAGENT_ERROR_TAG["empty_result"]:
         return { ok: false, error: { tag: spawned.error.tag, runId: spawned.error.runId } };
-      case "review_rejected":
+      case SUBAGENT_ERROR_TAG["review_rejected"]:
         return {
           ok: false,
           error: {
@@ -78,7 +79,7 @@ export async function runSubagent(
             reason: spawned.error.reason,
           },
         };
-      case "child_failed":
+      case SUBAGENT_ERROR_TAG["child_failed"]:
       default:
         return {
           ok: false,
@@ -88,9 +89,10 @@ export async function runSubagent(
             exitCode: spawned.error.exitCode,
           },
         };
-    }
-    return { ok: true, value: spawned };
+    } // return { ok: true, value: spawned };
   }
+
+  const status = deps.backend.waitForOutput(spawned.value);
 
   // Scaffold stub: typed error instead of a throw, so the never-throws contract
   // holds even before implementation. Replace with the port flow in the docstring.
